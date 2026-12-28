@@ -336,3 +336,54 @@ kbd {
     }
   }
 }
+
+/* ---------- 4. 표 ---------- */
+// 테마는 표 너비만 정하고 위치는 왼쪽에 둔다. 본문 폭보다 좁은 표는 가운데에 놓는다.
+
+.content .table-wrapper > table {
+  margin-left: auto;
+  margin-right: auto;
+
+  // 테마는 칸 안 줄바꿈을 막아서(nowrap) 긴 저자 목록 같은 칸이 표를 본문 밖으로 밀어낸다.
+  // 본문 칸은 필요할 때 줄을 바꾸고, 제목 칸은 한 줄을 유지한다.
+  td {
+    white-space: normal;
+    min-width: 4.5rem;
+  }
+}
+
+/* ---------- 5. Mermaid 다이어그램 ---------- */
+// 색과 글꼴은 assets/js/mermaid-theme.js에서 정한다. 여기서는 틀과 모양만 다듬는다.
+
+.content pre.mermaid {
+  background: var(--card-bg);
+  border: 1px solid var(--main-border-color);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem 1rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+
+  svg {
+    display: block;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .node rect,
+  .node polygon,
+  .cluster rect {
+    rx: 10px;
+    ry: 10px;
+    stroke-width: 1.5px;
+  }
+
+  .edgePath .path,
+  .flowchart-link {
+    stroke-width: 1.6px;
+  }
+
+  .edgeLabel {
+    font-size: 0.85em;
+  }
+}
