@@ -44,8 +44,10 @@ def sync(slug: str, output: str) -> None:
         if f"<!-- demo: {slug} -->" not in text:
             continue
         for marker, body in ((f"<!-- demo: {slug} -->", source), (f"<!-- demo-output: {slug} -->", output.rstrip("\n"))):
-            pat = re.compile(re.escape(marker) + r"(\s*\n```[a-z]*\n)(.*?)(\n```)", re.S)
-            text, n = pat.subn(lambda m: marker + m.group(1) + body + m.group(3), text)
+            # 블록 내용은 다음 줄의 ``` 전까지만 잡는다(빈 블록이어도 다음 블록까지 넘어가지 않게)
+            # 닫는 ``` 앞 줄바꿈은 항상 새로 붙인다(빈 블록에는 줄바꿈이 없어서 그대로 쓰면 코드 끝에 붙는다)
+            pat = re.compile(re.escape(marker) + r"(\s*\n```[a-z]*\n)((?:(?!```).)*?)\n?```", re.S)
+            text, n = pat.subn(lambda m: marker + m.group(1) + body + "\n```", text)
             if n != 1:
                 sys.exit(f"FAIL: {post}에서 '{marker}' 블록을 찾지 못했어요")
         Path(post).write_text(text)
